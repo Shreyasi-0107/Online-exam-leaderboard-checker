@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Answer the Questions</h2>
+    <form method="POST" action="/quiz">
+        {% for q in questions %}
+            {% set question_index = loop.index0 %}
+            <div style="margin-bottom: 25px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+                <p><strong>Q{{ loop.index }}. {{ q.question }}</strong></p>
+                {% for key, option in q.options.items() %}
+                    {% set input_id = 'q' ~ question_index ~ key %}
+                    <div>
+                        <input type="radio" id="{{ input_id }}" name="q{{ question_index }}" value="{{ key }}" required>
+                        <label for="{{ input_id }}">{{ key }}. {{ option }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <div style="text-align: center;">
+            <button type="submit">Submit Answers</button>
+        </div>
+    </form>
+</body>
+</html>
